@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5fb">
+  <meta name="description" content="A little birthday scrapbook made with love for Anamta's 15th birthday.">
+  <title>Happy 15th Birthday, Anamta! ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #5b4256;
+      --muted: #866c80;
+      --pink: #f9a8d4;
+      --purple: #c4b5fd;
+      --blue: #bae6fd;
+      --paper: #fffdfd;
+      --shadow: 0 20px 55px rgba(154, 108, 140, .15);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: Quicksand, sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 228, 239, .95), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(237, 228, 255, .95), transparent 40%),
+        radial-gradient(circle at 80% 78%, rgba(224, 242, 254, .9), transparent 45%),
+        radial-gradient(circle at 15% 82%, rgba(254, 249, 195, .85), transparent 45%),
+        linear-gradient(135deg, #fff7fb, #f9f5ff 50%, #f3fbff);
+    }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #8b5cf6; outline-offset: 4px; }
+    .dots {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image: radial-gradient(rgba(219, 165, 200, .25) 1.4px, transparent 1.4px);
+      background-size: 26px 26px;
+    }
+    .wrap { width: min(100% - 32px, 960px); margin-inline: auto; }
+    .hero {
+      position: relative; margin: 32px auto 62px; padding: 62px 30px 44px;
+      text-align: center; overflow: hidden; border: 2px solid rgba(249, 168, 212, .55);
+      border-radius: 36px; background: rgba(255, 255, 255, .82); box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .hero::before, .hero::after {
+      position: absolute; top: 9px; width: 112px; height: 24px; content: "";
+      border-radius: 4px; opacity: .8; background: repeating-linear-gradient(45deg, #fbcfe8 0 8px, #fce7f3 8px 16px);
+    }
+    .hero::before { left: -22px; transform: rotate(-12deg); }
+    .hero::after { right: -22px; transform: rotate(12deg); background: repeating-linear-gradient(-45deg, #ddd6fe 0 8px, #ede9fe 8px 16px); }
+    .sticker { position: absolute; font-size: 44px; animation: bob 4s ease-in-out infinite; }
+    .sticker.left { top: 45px; left: 7%; }
+    .sticker.right { top: 45px; right: 7%; animation-delay: .6s; }
+    .badge, .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px;
+      border: 1px solid #f5c2df; border-radius: 999px; background: linear-gradient(90deg, #fff0f6, #fefce8, #f5f0ff);
+      color: #76566f; font-size: .9rem; font-weight: 700;
+    }
+    h1 { margin: 18px 0 8px; color: #7a4269; font: 700 clamp(3.2rem, 9vw, 6.7rem)/.98 "Dancing Script", cursive; }
+    h1 span { display: block; color: #c748a0; }
+    .lead { max-width: 650px; margin: 18px auto 0; color: #8d6782; font: 600 clamp(1.35rem, 3vw, 1.9rem)/1.35 Caveat, cursive; }
+    .countdown { max-width: 620px; margin: 32px auto 0; }
+    .countdown-title { margin: 0 0 12px; color: #9c6b8e; font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .time-box { padding: 12px 6px; border: 2px solid #f3cce2; border-radius: 18px; background: #fff7fb; box-shadow: 0 4px 12px #9a6c8c12; }
+    .time-box:nth-child(2) { border-color: #ddd6fe; background: #faf8ff; }
+    .time-box:nth-child(3) { border-color: #fde68a; background: #fffef1; }
+    .time-box:nth-child(4) { border-color: #bae6fd; background: #f3fbff; }
+    .time-value { color: #bd4d98; font: 700 2.4rem/1 "Dancing Script", cursive; }
+    .time-box:nth-child(2) .time-value { color: #8b5cf6; }
+    .time-box:nth-child(3) .time-value { color: #d97706; }
+    .time-box:nth-child(4) .time-value { color: #0284c7; }
+    .time-label { margin-top: 6px; color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .birthday-banner { margin-top: 14px; padding: 15px; border: 2px solid #f9a8d4; border-radius: 18px; background: linear-gradient(90deg, #fff0f6, #fefce8, #f0f9ff); font-weight: 700; }
+    .birthday-banner[hidden] { display: none; }
+    .birthday-banner small { display: block; margin-top: 4px; font: 500 1.35rem Caveat, cursive; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 46px; padding: 11px 22px; border: 2px solid white; border-radius: 999px;
+      color: #59374f; background: linear-gradient(90deg, #f9a8d4, #ddd6fe, #bae6fd);
+      box-shadow: 0 9px 22px rgba(219, 112, 166, .2); font-weight: 700; text-decoration: none; cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 13px 26px rgba(219, 112, 166, .26); }
+    .button.primary { margin-top: 28px; padding: 14px 26px; color: white; background: linear-gradient(90deg, #ec4899, #a855f7); }
+    .hint { margin: 14px 0 0; color: #9e8096; font-size: .78rem; }
+    section.content-section { margin: 0 auto 72px; scroll-margin-top: 20px; }
+    .section-heading { margin: 12px 0 8px; color: #6e3c60; font: 700 clamp(2.2rem, 6vw, 3.2rem)/1.12 "Dancing Script", cursive; }
+    .section-note { margin: 0 0 22px; color: #8d6782; font: 500 1.5rem Caveat, cursive; }
+    .center { text-align: center; }
+    .book { position: relative; padding: 28px clamp(18px, 5vw, 54px); border-radius: 28px; background: var(--paper); box-shadow: var(--shadow), inset 0 0 0 2px rgba(251, 207, 232, .55); }
+    .book::before {
+      position: absolute; inset: 0; border-radius: inherit; pointer-events: none; content: "";
+      background: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(235, 198, 222, .18) 32px);
+    }
+    .tabs { position: relative; z-index: 1; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+    .tab { padding: 10px 18px; border: 2px solid #e9d5ff; border-radius: 999px; color: #5d3c73; background: #f5f0ff; font-weight: 700; cursor: pointer; }
+    .tab[aria-selected="true"] { border-color: #f9a8d4; background: #fce7f3; box-shadow: 0 6px 16px #d977ac35; transform: translateY(-2px); }
+    .page { position: relative; z-index: 1; min-height: 210px; animation: page-in .35s ease both; }
+    .page[hidden] { display: none; }
+    .page h3 { margin: 0 0 12px; color: #744668; font: 700 2rem "Dancing Script", cursive; }
+    .page p { margin: 0 0 12px; font-size: 1.04rem; line-height: 1.8; }
+    .signoff { color: #bd4d98; font: 700 1.7rem Caveat, cursive; }
+    .reasons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .flip-card { min-height: 142px; perspective: 900px; cursor: pointer; }
+    .flip-inner { position: relative; width: 100%; height: 100%; min-height: inherit; transition: transform .55s cubic-bezier(.34,1.56,.64,1); transform-style: preserve-3d; }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back { position: absolute; inset: 0; display: grid; place-content: center; padding: 12px; border-radius: 18px; text-align: center; backface-visibility: hidden; box-shadow: 0 7px 18px #8a66821c; }
+    .flip-front { border: 1px solid #f5c2df; background: linear-gradient(135deg, #fff1f7, #fff); color: #b5468e; font-weight: 700; }
+    .flip-front span { font-size: 1.8rem; }
+    .flip-back { transform: rotateY(180deg); border: 2px dashed #f9a8d4; background: #fffdfb; font-size: .9rem; font-weight: 600; line-height: 1.45; }
+    .cake-area { margin-top: 28px; padding: 24px 16px 30px; border: 2px dashed #f1c4dc; border-radius: 24px; background: linear-gradient(135deg, #fff8fc, #f9f7ff); text-align: center; }
+    .cake-area p { margin: 0 0 16px; }
+    .candles { display: grid; grid-template-columns: repeat(5, 42px); justify-content: center; gap: 6px 10px; margin: 0 auto; }
+    .candle { display: grid; justify-items: center; align-content: end; min-height: 55px; padding: 2px; border: 0; background: transparent; cursor: pointer; }
+    .flame { width: 12px; height: 18px; margin-bottom: 1px; border-radius: 60% 40% 55% 45%; background: radial-gradient(ellipse at 50% 70%, #fff7b2, #fde047 48%, #fb923c 88%); box-shadow: 0 0 12px #fbbf24; animation: flicker .8s ease-in-out infinite alternate; }
+    .candle.blown .flame { visibility: hidden; animation: none; }
+    .wick { width: 5px; height: 31px; border-radius: 3px; background: repeating-linear-gradient(0deg, #f9a8d4 0 5px, white 5px 10px); }
+    .candle:focus-visible { outline-offset: 1px; border-radius: 8px; outline: 2px solid #8b5cf6; }
+    .candle-status { min-height: 24px; margin: 14px 0 0 !important; color: #8d6782; font-weight: 700; }
+    .floating-actions { position: fixed; right: 16px; bottom: 16px; z-index: 5; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
+    .floating-actions .button { padding: 10px 15px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; }
+    #petals { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .petal { position: absolute; top: -30px; opacity: .65; animation: fall linear forwards; }
+    .sparkle { position: fixed; z-index: 9; pointer-events: none; animation: sparkle .75s ease-out forwards; }
+    footer { padding: 0 0 90px; color: #9e8096; text-align: center; font-size: .85rem; }
+    @keyframes bob { 50% { transform: translateY(-8px) rotate(4deg); } }
+    @keyframes flicker { to { transform: scale(1.12,.94) rotate(4deg); } }
+    @keyframes page-in { from { opacity: .2; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes fall { to { transform: translate(45px, 110vh) rotate(360deg); opacity: 0; } }
+    @keyframes sparkle { to { transform: translate(var(--dx), var(--dy)) scale(.2) rotate(100deg); opacity: 0; } }
+    @media (max-width: 720px) { .reasons { grid-template-columns: repeat(3, 1fr); } .sticker { font-size: 32px; } .sticker.left { left: 5%; } .sticker.right { right: 5%; } }
+    @media (max-width: 480px) {
+      .hero { margin-top: 18px; padding: 52px 16px 32px; border-radius: 26px; }
+      .sticker { top: 32px !important; font-size: 27px; }
+      .badge { gap: 5px; padding: 7px 10px; font-size: .78rem; }
+      .time-grid { gap: 6px; } .time-box { padding: 10px 2px; border-radius: 14px; }
+      .time-value { font-size: 2rem; } .time-label { font-size: .6rem; }
+      .book { padding: 20px 16px; } .tabs { gap: 6px; } .tab { padding: 9px 12px; font-size: .86rem; }
+      .reasons { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .flip-card { min-height: 130px; }
+      .floating-actions { right: 10px; bottom: 10px; gap: 6px; }
+      .floating-actions .button { min-height: 40px; padding: 8px 12px; font-size: .8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dots" aria-hidden="true"></div>
+  <div id="petals" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="floating-actions">
+    <button class="button" id="music-toggle" type="button" aria-pressed="false" aria-label="Turn music box on">🎵 <span id="music-label">Music Box: Off</span></button>
+    <button class="button" id="celebrate" type="button">Celebrate! 🎉</button>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <span class="sticker left" aria-hidden="true">🎀</span>
+      <span class="sticker right" aria-hidden="true">🌙</span>
+      <div class="badge"><span>🎀</span><span>23 January</span><span>·</span><span>Turning 15</span><span>✨</span></div>
+      <h1>Happy 15th Birthday,<span>Anamta! ✨</span></h1>
+      <p class="lead">A little pastel scrapbook filled with love, doodles, giggles, and three very long letters just for you ♡</p>
+
+      <div class="countdown" aria-live="polite">
+        <p class="countdown-title" id="countdown-title">Counting down to your magical day · 23 January</p>
+        <div class="time-grid" id="countdown-grid">
+          <div class="time-box"><div class="time-value" id="days">--</div><div class="time-label">Days</div></div>
+          <div class="time-box"><div class="time-value" id="hours">--</div><div class="time-label">Hours</div></div>
+          <div class="time-box"><div class="time-value" id="minutes">--</div><div class="time-label">Minutes</div></div>
+          <div class="time-box"><div class="time-value" id="seconds">--</div><div class="time-label">Seconds</div></div>
+        </div>
+        <div id="birthday-banner" class="birthday-banner" hidden>
+          🎉 IT'S 23 JANUARY — HAPPY 15TH BIRTHDAY, ANAMTA! 🎉
+          <small>May every wish you make today bloom like magic ✨</small>
+        </div>
+      </div>
+      <a class="button primary" href="#birthday-book">Open Your Birthday Book 📖✨</a>
+      <p class="hint">psst... tap or click anywhere for floating sparkles ♡</p>
+    </header>
+
+    <section class="content-section" id="birthday-book">
+      <div class="center">
+        <span class="eyebrow">Written with all my heart</span>
+        <h2 class="section-heading">Anamta's 3-Page Birthday Journal 💌</h2>
+        <p class="section-note">Take your time reading each page—there’s a whole book of love inside!</p>
+      </div>
+      <div class="book">
+        <div class="tabs" role="tablist" aria-label="Birthday journal pages">
+          <button class="tab" id="tab-1" role="tab" aria-selected="true" aria-controls="page-1" type="button">🌸 Page 1</button>
+          <button class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="page-2" type="button" tabindex="-1">🦋 Page 2</button>
+          <button class="tab" id="tab-3" role="tab" aria-selected="false" aria-controls="page-3" type="button" tabindex="-1">💌 Page 3</button>
+        </div>
+        <article class="page" id="page-1" role="tabpanel" aria-labelledby="tab-1">
+          <h3>To the birthday girl, Anamta 🌷</h3>
+          <p>Today is all about celebrating you: your bright spirit, your kind heart, and all the little things that make you wonderfully, unmistakably you. I hope your day is filled with your favorite treats, happy surprises, and people reminding you how loved you are.</p>
+          <p>Fifteen is the start of a brand-new chapter. May it bring you big laughs, lovely memories, brave dreams, and plenty of reasons to feel proud of yourself. You deserve all the good things coming your way.</p>
+          <p class="signoff">Happy birthday, sunshine! ♡</p>
+        </article>
+        <article class="page" id="page-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+          <h3>A little reminder for your new chapter ✨</h3>
+          <p>You don't have to have everything figured out. Keep being curious, give yourself room to grow, and remember that small steps count. Your ideas matter, your voice matters, and the world is brighter with your imagination in it.</p>
+          <p>Whenever a day feels a little cloudy, I hope you remember how much you have already to celebrate—and how many wonderful possibilities are still ahead. Keep choosing what makes your heart feel hopeful.</p>
+          <p class="signoff">Keep shining in your own way 🦋</p>
+        </article>
+        <article class="page" id="page-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+          <h3>Make a wish, birthday star 🌟</h3>
+          <p>Before the candles go out, think of one wish just for you. Hold it close, take a deep breath, and let this year be full of new things to discover, cozy moments to remember, and laughter that makes your cheeks hurt.</p>
+          <p>Thank you for being you, Anamta. Here’s to fifteen candles, a sky full of dreams, and a birthday that feels as special as you are. Sending you the biggest birthday hug!</p>
+          <p class="signoff">With so much love, today and always 💖</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="center">
+        <span class="eyebrow">A tiny flip-book of love</span>
+        <h2 class="section-heading">15 Little Things to Celebrate About You 💖</h2>
+        <p class="section-note">Tap each card to uncover a little birthday love!</p>
+      </div>
+      <div class="reasons" id="reasons"></div>
+    </section>
+
+    <section class="content-section">
+      <div class="center">
+        <span class="eyebrow">Make a birthday wish</span>
+        <h2 class="section-heading">Your 15-Candle Cake 🎂</h2>
+        <p class="section-note">Tap each candle to blow it out—don't forget your wish!</p>
+      </div>
+      <div class="cake-area">
+        <div class="candles" id="candles" aria-label="15 birthday candles"></div>
+        <p class="candle-status" id="candle-status" aria-live="polite">15 candles are glowing. Make a wish! ✨</p>
+        <button class="button" id="relight" type="button">Relight the candles 🕯️</button>
+      </div>
+    </section>
+    <footer>Made with love, pastel colors, and a little birthday magic ✨</footer>
+  </main>
+
+  <script>
+    (() => {
+      const $ = (selector) => document.querySelector(selector);
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function updateCountdown() {
+        const now = new Date();
+        let target = new Date(now.getFullYear(), 0, 23);
+        const isBirthday = now.getMonth() === 0 && now.getDate() === 23;
+        if (!isBirthday && now >= target) target = new Date(now.getFullYear() + 1, 0, 23);
+        if (isBirthday) {
+          $("#countdown-title").textContent = "It's your magical day · 23 January";
+          $("#countdown-grid").hidden = true;
+          $("#birthday-banner").hidden = false;
+          return;
+        }
+        const remaining = Math.max(0, target.getTime() - now.getTime());
+        $("#days").textContent = Math.floor(remaining / 86400000);
+        $("#hours").textContent = Math.floor(remaining / 3600000) % 24;
+        $("#minutes").textContent = Math.floor(remaining / 60000) % 60;
+        $("#seconds").textContent = Math.floor(remaining / 1000) % 60;
+      }
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      const tabs = [...document.querySelectorAll(".tab")];
+      function activateTab(tab, moveFocus = false) {
+        tabs.forEach((item) => {
+          const selected = item === tab;
+          item.setAttribute("aria-selected", String(selected));
+          item.tabIndex = selected ? 0 : -1;
+          document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+        });
+        if (moveFocus) tab.focus();
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          let next = index;
+          if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+          else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          activateTab(tabs[next], true);
+        });
+      });
+
+      const reasons = [
+        "Your kind heart", "Your bright smile", "Your curious mind", "Your big dreams", "Your lovely laugh",
+        "Your thoughtful ways", "Your brave spirit", "Your creativity", "Your warm hugs", "Your unique sparkle",
+        "Your cheerful energy", "Your caring nature", "Your wonderful ideas", "The way you keep growing", "Simply being you"
+      ];
+      const reasonGrid = $("#reasons");
+      reasons.forEach((reason, index) => {
+        const card = document.createElement("button");
+        card.className = "flip-card";
+        card.type = "button";
+        card.setAttribute("aria-label", `Reason ${index + 1}: reveal a birthday message`);
+        card.setAttribute("aria-pressed", "false");
+        card.innerHTML = `<span class="flip-inner"><span class="flip-front"><span aria-hidden="true">♡</span>Reason ${index + 1}</span><span class="flip-back">${reason} make the world a little lovelier. 💕</span></span>`;
+        card.addEventListener("click", () => {
+          const flipped = card.classList.toggle("flipped");
+          card.setAttribute("aria-pressed", String(flipped));
+        });
+        reasonGrid.append(card);
+      });
+
+      const candles = $("#candles");
+      const candleStatus = $("#candle-status");
+      function updateCandleStatus() {
+        const remaining = candles.querySelectorAll(".candle:not(.blown)").length;
+        candleStatus.textContent = remaining
+          ? `${remaining} candle${remaining === 1 ? "" : "s"} still glowing. Make a wish! ✨`
+          : "Wish made! Happy 15th birthday, Anamta! 🎂💖";
+        if (remaining === 0) burstConfetti();
+      }
+      for (let i = 1; i <= 15; i++) {
+        const candle = document.createElement("button");
+        candle.type = "button";
+        candle.className = "candle";
+        candle.setAttribute("aria-label", `Blow out candle ${i}`);
+        candle.innerHTML = '<span class="flame" aria-hidden="true"></span><span class="wick" aria-hidden="true"></span>';
+        candle.addEventListener("click", () => {
+          if (candle.classList.contains("blown")) return;
+          candle.classList.add("blown");
+          candle.setAttribute("aria-label", `Candle ${i} is blown out`);
+          updateCandleStatus();
+        });
+        candles.append(candle);
+      }
+      $("#relight").addEventListener("click", () => {
+        candles.querySelectorAll(".candle").forEach((candle, index) => {
+          candle.classList.remove("blown");
+          candle.setAttribute("aria-label", `Blow out candle ${index + 1}`);
+        });
+        candleStatus.textContent = "15 candles are glowing. Make a wish! ✨";
+      });
+
+      const canvas = $("#confetti");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let animationFrame = 0;
+      function resizeCanvas() {
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * ratio;
+        canvas.height = window.innerHeight * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+      function burstConfetti() {
+        if (reducedMotion) return;
+        const colors = ["#f9a8d4", "#c4b5fd", "#bae6fd", "#fde68a", "#bbf7d0"];
+        particles = Array.from({ length: 130 }, () => ({
+          x: Math.random() * window.innerWidth, y: -20 - Math.random() * window.innerHeight * .4,
+          vx: (Math.random() - .5) * 4, vy: 2 + Math.random() * 5, size: 4 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)], rotation: Math.random() * 6
+        }));
+        if (!animationFrame) animateConfetti();
+      }
+      function animateConfetti() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        particles = particles.filter((p) => p.y < window.innerHeight + 20);
+        particles.forEach((p) => {
+          p.x += p.vx; p.y += p.vy; p.rotation += .08;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * .65); ctx.restore();
+        });
+        if (particles.length) animationFrame = requestAnimationFrame(animateConfetti);
+        else { cancelAnimationFrame(animationFrame); animationFrame = 0; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+      }
+      $("#celebrate").addEventListener("click", burstConfetti);
+
+      $("#music-toggle").addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        const label = $("#music-label");
+        if (button.getAttribute("aria-pressed") === "true") {
+          if (button.audioContext) await button.audioContext.close();
+          button.audioContext = null;
+          button.setAttribute("aria-pressed", "false");
+          button.setAttribute("aria-label", "Turn music box on");
+          label.textContent = "Music Box: Off";
+          return;
+        }
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) {
+          label.textContent = "Music unavailable";
+          button.setAttribute("aria-label", "Music is unavailable in this browser");
+          return;
+        }
+        const audio = new AudioContext();
+        button.audioContext = audio;
+        button.setAttribute("aria-pressed", "true");
+        button.setAttribute("aria-label", "Turn music box off");
+        label.textContent = "Music Box: On";
+        const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 783.99, 698.46];
+        let noteIndex = 0;
+        const playNote = () => {
+          if (audio.state === "closed") return;
+          const oscillator = audio.createOscillator();
+          const gain = audio.createGain();
+          oscillator.type = "sine";
+          oscillator.frequency.value = notes[noteIndex++ % notes.length];
+          gain.gain.setValueAtTime(.0001, audio.currentTime);
+          gain.gain.exponentialRampToValueAtTime(.045, audio.currentTime + .06);
+          gain.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + .48);
+          oscillator.connect(gain); gain.connect(audio.destination);
+          oscillator.start(); oscillator.stop(audio.currentTime + .5);
+        };
+        await audio.resume();
+        playNote();
+        button.musicTimer = window.setInterval(playNote, 520);
+        audio.addEventListener("statechange", () => {
+          if (audio.state === "closed" && button.musicTimer) window.clearInterval(button.musicTimer);
+        });
+      });
+
+      if (!reducedMotion) {
+        const petalLayer = $("#petals");
+        const petals = ["🌸", "✨", "🌷", "💮"];
+        for (let i = 0; i < 16; i++) {
+          const petal = document.createElement("span");
+          petal.className = "petal";
+          petal.textContent = petals[i % petals.length];
+          petal.style.left = `${Math.random() * 100}%`;
+          petal.style.animationDuration = `${12 + Math.random() * 14}s`;
+          petal.style.animationDelay = `${Math.random() * 16}s`;
+          petal.style.fontSize = `${14 + Math.random() * 10}px`;
+          petalLayer.append(petal);
+        }
+      }
+      document.addEventListener("click", (event) => {
+        if (reducedMotion || event.target.closest("button, a")) return;
+        for (let i = 0; i < 5; i++) {
+          const sparkle = document.createElement("span");
+          sparkle.className = "sparkle";
+          sparkle.textContent = ["✨", "💖", "⭐"][i % 3];
+          sparkle.style.left = `${event.clientX}px`;
+          sparkle.style.top = `${event.clientY}px`;
+          sparkle.style.setProperty("--dx", `${(Math.random() - .5) * 90}px`);
+          sparkle.style.setProperty("--dy", `${(Math.random() - .5) * 90}px`);
+          document.body.append(sparkle);
+          window.setTimeout(() => sparkle.remove(), 800);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
